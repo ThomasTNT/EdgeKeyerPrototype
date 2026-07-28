@@ -1,0 +1,87 @@
+ Algorithmus-Analyse
+
+  Was der Algorithmus tut (konzeptuell)
+
+  Das ist kein simpeler Chroma-Keyer — das ist ein geometrischer Gradient-Matting-Algorithmus. Die Kernidee:
+
+  Phase 1 — Schwellwert (KeyImagePreparator):
+  Das Bild wird in Kacheln aufgeteilt, für jede Kachel wird ein Histogramm analysiert und automatisch ein lokaler Schwellwert gefunden. Die
+  Schwellwerte werden per Bikubik-Interpolation über das gesamte Bild verschmiert. Das löst das klassische Problem von ortsabhängigem Licht elegant.
+
+  Phase 2 — Distanzkarte (KeyGeometricAnalyser):
+  Von der Vordergrund/Hintergrund-Grenze aus wird eine Distanzkarte berechnet — für beide Seiten getrennt. Ergebnis: Jeder Pixel in der "Ramp-Zone"
+  weiß, wie weit er von der Kante entfernt ist (positiv = Vordergrund, negativ = Hintergrund).
+
+  Phase 3 — Gradienten-Richtungen:
+  Für jeden Ramp-Pixel wird eine Richtung berechnet, die zur Kante zeigt. Dann werden Vorgänger-/Nachfolger-Ketten aufgebaut — jeder Pixel weiß,
+  welche Pixel "näher an der Kante" (Predecessors) und "weiter innen" (Successors) liegen.
+
+  Phase 4 — Hem-Erkennung:
+  Spezialfall: Ecken und Haarspitzen werden als "Hem"-Pixel markiert, weil dort die Ramp-Geometrie anders ist.
+
+  Phase 5 — Ramp-Analyse (GradientKeyRenderer):
+  Der Kerngedanke: Statt einfach anhand der Distanz zu blenden, liest der Renderer die Key-Werte entlang der Vorgänger-Kette und analysiert das Profil
+  der Ramp. Das erlaubt echte Semi-Transparenz zu erkennen (Haare, weiche Kanten) vs. harte Kanten.
+
+  : Der Algorithmus ist konzeptuell sehr klug. Die per-Kachel Histogramm-Analyse + bikubische Interpolation ist professionell. Die
+  Gradient-Ramp-Analyse ist ungewöhnlich und leistungsstark.
+
+
+Performance-Probleme
+
+  1. Distanztransformation — größtes Problem
+  CalcBackgroundDistances() und CalcForeGroundDistances() implementieren BFS durch wiederholte Komplett-Scans:
+  for (unsigned int r = 0; r <= Rampwidth; ++r) {      // Rampwidth Durchläufe
+    for (unsigned int y = 0; y < Height; y++) {         // alle Pixel
+      for (unsigned int x = 0; x < Width; x++) {        // alle Pixel
+        if (TempDistances[x + y * Width] == r) { ... }  // nur Treffer tun was
+  Das ist O(W × H × Rampwidth) mit schlechter Cache-Lokalität (meiste Iterationen tun nichts). Eine echte BFS-Queue wäre O(W × H) — bei Rampwidth=20
+  also 20× schneller.
+
+  2. sqrt() in SearchHemByRadius() — viele Calls pro Pixel
+  In SearchHemByRadius werden für jeden Ramp-Pixel die 4 Seiten eines Quadrats abgetastet und jedesmal sqrt() gerufen. Da alle Vergleiche d < dMin
+  sind, könnte man überall quadrierte Distanzen vergleichen und das sqrt komplett eliminieren — am Ende nur einmal ziehen wenn der echte Wert
+  gebraucht wird.
+
+  3. Bikubische Interpolation pro Pixel
+  SetDistancesInitByBackgroundValues() ruft für jeden Pixel interpolator.GetInterpolated() auf. Besser: die Threshold-Map einmalig in ein Float-Array
+  vorberechnen und dann nur noch ein Array-Lookup machen.
+
+  4. MedianFilter ist Brute-Force
+  MedianFilterDistances() ist O(W × H × (2R+1)²). Für R=3 schon 49 Operationen pro Pixel. Ein separabler Box-Filter wäre ausreichend und O(W × H × R).
+
+  5. Kein Multithreading
+  Das Kommentar im Header sagt explizit "Not thread safe at the moment." AE liefert automatisch Threads über iterate_generic — das wird hier gar nicht
+  genutzt.
+  Als AE-Plugin — machbar?
+
+  Ja, machbar — aber deutlich aufwendiger als ChromeErazor.
+
+  Was dafür spricht:
+  - Der Algorithmus hat keine externen Abhängigkeiten außer TTLibs (deine eigene Library)
+  - Die Klassen sind sauber modularisiert
+  - Es gibt keinen AE-spezifischen Code im Algorithmus-Kern
+  - Algorithmus ist komplementär zu ChromeErazor: EdgeKeyer arbeitet auf Luminanz (gut für helle Hintergründe, Screens, Situationen wo Chroma-Keying
+  versagt)
+
+  Was dagegen spricht / Aufwand:
+  - Mehrere sequentielle Vollbild-Pässe — iterate_generic kann nur einen Pass parallelisieren; die Pässe müssen sequentiell im RenderImage() laufen
+  (wie bei ChromeErazor)
+  - TTImage müsste durch AE's PF_LayerDef-Zugriff ersetzt werden (oder ein Adapter geschrieben werden)
+  - Großer Speicherbedarf: RampKeyValues ist W × H × (Rampwidth * 2) floats — bei 4K + Rampwidth=20 sind das ~1.2 GB. AE's Pre-Render-Buffer muss das
+  aufnehmen
+  - Viele Parameter — UI-Design nötig
+  - Performance für interaktiven Einsatz fragwürdig (ohne die o.g. Optimierungen)
+
+  Empfehlung: Zuerst die Performance-Probleme lösen (vor allem die BFS-Distanztransformation), dann als AE-Plugin portieren. Die BFS-Optimierung
+  allein würde den Algorithmus 10-20× schneller machen.
+  
+  
+  
+  Das ist kein simpeler Chroma-Keyer — das ist ein geometrischer Gradient-Matting-Algorithmus. Die Kernidee:
+  
+  Urteil: Konzeptionell wirklich stark. Die Idee, das Ramp-Profil statt nur den Distanzwert auszuwerten, ist ungewöhnlich und gut für
+  Backlight/Screens, wo Chroma-Keying versagt. Das ist Substanz, kein Wegwerf-Prototyp.
+
+
+

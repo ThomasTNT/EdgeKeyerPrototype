@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8843CC76-41DC-4671-9660-5A1C8BC42242}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>EdgeKeyerPrototype</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.17134.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v141</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v141</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\..\..\TTLibs\Utilities\include;..\..\..\TTLibs\Mathematics;..\..\..\TTLibs\ImageProc\imgproc;..\..\..\TTLibs\ImageProc\images;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <LargeAddressAware>true</LargeAddressAware>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\TTLibs\ImageProc\images\ImageInfoStruct.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\ImageProc\images\TTBitmap.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\ImageProc\images\TTColor.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\ImageProc\images\TTImage.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\ImageProc\images\TTImageFiles.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\ImageProc\images\TTSimpleMemoryImage.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\ImageProc\images\TTTiff.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\ImageProc\imgproc\Gaussfilter.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\ImageProc\imgproc\Histogramm.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\Mathematics\mathbasics.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\Mathematics\mathroutines.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\Utilities\src\Date.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\Utilities\src\FileBrowser.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\Utilities\src\GenericFileHandler.cpp" />
+    <ClCompile Include="..\..\..\TTLibs\Utilities\src\stringutil.cpp" />
+    <ClCompile Include="BackgroundValueCollector.cpp" />
+    <ClCompile Include="BacklightEdgeProcessor.cpp" />
+    <ClCompile Include="BicubicInterpolatorKeying.cpp" />
+    <ClCompile Include="EdgeKeyer.cpp" />
+    <ClCompile Include="EdgeKeyerProcessUtils.cpp" />
+    <ClCompile Include="EdgeKeyerPrototypeMain.cpp" />
+    <ClCompile Include="GlobalKeyer.cpp" />
+    <ClCompile Include="GradientKeyRenderer.cpp" />
+    <ClCompile Include="KeyBatchProcessor.cpp" />
+    <ClCompile Include="KeyGeometricAnalyser.cpp" />
+    <ClCompile Include="KeyImagePreparator.cpp" />
+    <ClCompile Include="KeyMain.cpp" />
+    <ClCompile Include="KeyRampAnalyser.cpp" />
+    <ClCompile Include="KeyValueCalculator.cpp" />
+    <ClCompile Include="SimpleKeyer.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\TTLibs\ImageProc\images\ImageInfoStructs.h" />
+    <ClInclude Include="..\..\..\TTLibs\ImageProc\images\TTBitmap.h" />
+    <ClInclude Include="..\..\..\TTLibs\ImageProc\images\TTColor.h" />
+    <ClInclude Include="..\..\..\TTLibs\ImageProc\images\TTImage.h" />
+    <ClInclude Include="..\..\..\TTLibs\ImageProc\images\TTImageFiles.h" />
+    <ClInclude Include="..\..\..\TTLibs\ImageProc\images\TTSimpleMemoryImage.h" />
+    <ClInclude Include="..\..\..\TTLibs\ImageProc\images\TTTiff.h" />
+    <ClInclude Include="..\..\..\TTLibs\ImageProc\imgproc\Gaussfilter.h" />
+    <ClInclude Include="..\..\..\TTLibs\ImageProc\imgproc\Histogramm.h" />
+    <ClInclude Include="..\..\..\TTLibs\Mathematics\mathroutines.h" />
+    <ClInclude Include="..\..\..\TTLibs\Utilities\include\Date.h" />
+    <ClInclude Include="..\..\..\TTLibs\Utilities\include\FileBrowser.h" />
+    <ClInclude Include="..\..\..\TTLibs\Utilities\include\GenericFileHandler.h" />
+    <ClInclude Include="..\..\..\TTLibs\Utilities\include\Logger.h" />
+    <ClInclude Include="..\..\..\TTLibs\Utilities\include\stringutil.h" />
+    <ClInclude Include="BackgroundValueCollector.h" />
+    <ClInclude Include="BacklightEdgeProcessor.h" />
+    <ClInclude Include="BicubicInterpolatorKeying.h" />
+    <ClInclude Include="EdgeKeyer.h" />
+    <ClInclude Include="EdgeKeyerConstants.h" />
+    <ClInclude Include="EdgeKeyerProcessUtils.h" />
+    <ClInclude Include="GlobalKeyer.h" />
+    <ClInclude Include="GradientKeyRenderer.h" />
+    <ClInclude Include="KeyBatchProcessor.h" />
+    <ClInclude Include="KeyGeometricAnalyser.h" />
+    <ClInclude Include="KeyImagePreperator.h" />
+    <ClInclude Include="KeyRampAnalyser.h" />
+    <ClInclude Include="KeyValueCalculator.h" />
+    <ClInclude Include="SimpleKeyer.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
